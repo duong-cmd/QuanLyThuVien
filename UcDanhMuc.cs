@@ -22,9 +22,6 @@ partial class UcDanhMuc : UserControl
         return this;
     }
 
-    public static UcDanhMuc TheLoai() => new UcDanhMuc().Setup("Quản lý thể loại", "SELECT MaTheLoai,MaTL,TenTheLoai FROM TheLoai",
-        new[] { Role.BoSung }, (dt, g) => { g.Columns["MaTheLoai"].Visible = false; UI.Headers(g, "MaTL=Mã thể loại", "TenTheLoai=Tên thể loại"); });
-
     public static UcDanhMuc TaiKhoan()
     {
         var p = new UcDanhMuc().Setup("Tài khoản & Phân quyền", "SELECT MaTK,MaTaiKhoan,TenDangNhap,MatKhauHash,HoTen,MaVaiTro,HoatDong FROM TaiKhoan",
