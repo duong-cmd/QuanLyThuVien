@@ -11,6 +11,8 @@ partial class FrmMain : Form
         Icon = UI.AppIcon();
         lblUser.Text = $"{Session.Name}\n{Session.RoleName}";
         var all = new[] { Role.ThuThu, Role.BoSung, Role.ThongKe };
+        Nav(btnDauSach, new[] { Role.BoSung, Role.ThuThu }, () => new UcDauSach());
+        Nav(btnTheLoai, new[] { Role.BoSung }, () => UcDanhMuc.TheLoai());
         Nav(btnTaiKhoan, Array.Empty<int>(), () => UcDanhMuc.TaiKhoan());
         Nav(btnNhatKy, Array.Empty<int>(), () => new UcNhatKy());
         navButtons.FirstOrDefault(b => b.Visible)?.PerformClick();
